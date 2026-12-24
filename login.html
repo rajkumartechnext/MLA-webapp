@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In | Constituency Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body class="login-page">
+   
+    <main class="login-shell">
+
+    <div class="tab-content" id="loginTabsContent">
+
+        <!-- MLA TAB -->
+        <div class="tab-pane fade show active" id="mla-login" role="tabpanel"
+            aria-labelledby="mla-tab">
+
+            <header class="login-hero">
+                <div class="brand-kicker">CONSTITUENCY CONNECT</div>
+                <div class="constituency-name">Sadar Assembly Constituency</div>
+                <h1>MLA Sign In</h1>
+                <p>Sign in to oversee constituency activities &amp; grievances.</p>
+            </header>
+
+            <section class="login-card">
+                <div class="role-tabs nav nav-pills" role="tablist">
+                    <button class="role-tab nav-link active" id="mla-tab"
+                        data-role-tab="#mla-login"
+                        type="button" role="tab" aria-selected="true">
+                        MLA
+                    </button>
+                    <button class="role-tab nav-link" id="supervisor-tab"
+                        data-role-tab="#supervisor-login"
+                        type="button" role="tab" aria-selected="false">
+                        Supervisor
+                    </button>
+                    <button class="role-tab nav-link" id="pradhan-tab"
+                        data-role-tab="#pradhan-login"
+                        type="button" role="tab" aria-selected="false">
+                        GP Pradhan
+                    </button>
+                </div>
+
+                <!-- MLA FORM -->
+                <form id="mlaForm">
+                   <div class="mb-3">
+                    <label class="form-label" for="mlaUsername">Mobile Number / Username</label>
+                    <div class="field-wrap">
+                        <i class="bi bi-person"></i>
+                        <input class="form-control" id="mlaUsername" name="username" type="text"
+                            placeholder="Enter mobile number or username" autocomplete="username" required>
+                    </div>
+                    <div class="invalid-feedback">Please enter your mobile number or username.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="mlaPassword">Password</label>
+                    <div class="field-wrap">
+                        <i class="bi bi-lock"></i>
+                        <input class="form-control" id="mlaPassword" name="password" type="password"
+                            placeholder="Enter password" autocomplete="current-password" required>
+                        <button class="password-toggle" type="button" id="toggleMlaPassword" aria-label="Show password"><i
+                                class="bi bi-eye-slash"></i></button>
+                    </div>
+                    <div class="invalid-feedback">Please enter your password.</div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-option"><input type="checkbox" checked> <span>Remember Me</span></label>
+                    <button type="button" class="text-button" data-bs-toggle="modal"
+                        data-bs-target="#forgotModal">Forgot Password?</button>
+                </div>
+                <button class="btn sign-in-btn w-100" type="submit">Sign In as <span id="buttonRoleMla">MLA</span> <i
+                        class="bi bi-box-arrow-in-right ms-1"></i></button>
+                <div class="form-message" id="loginMessageMla" role="status"></div>
+                </form>
+            </section>
+        </div>
+
+        <!-- SUPERVISOR TAB -->
+        <div class="tab-pane fade" id="supervisor-login" role="tabpanel"
+            aria-labelledby="supervisor-tab">
+
+            <header class="login-hero">
+                <div class="brand-kicker">CONSTITUENCY CONNECT</div>
+                <div class="constituency-name">Sadar Assembly Constituency</div>
+                <h1>Supervisor Sign In</h1>
+                <p>Sign in to monitor Gram Panchayat activities &amp; reported issues.</p>
+            </header>
+
+            <section class="login-card">
+                <div class="role-tabs nav nav-pills" role="tablist">
+                    <button class="role-tab nav-link" data-role-tab="#mla-login" type="button"
+                        role="tab" aria-selected="false">
+                        MLA
+                    </button>
+                    <button class="role-tab nav-link active" data-role-tab="#supervisor-login" type="button"
+                        role="tab" aria-selected="true">
+                        Supervisor
+                    </button>
+                    <button class="role-tab nav-link" data-role-tab="#pradhan-login" type="button"
+                        role="tab" aria-selected="false">
+                        GP Pradhan
+                    </button>
+                </div>
+
+                <!-- Supervisor Login Form -->
+                <form id="supervisorForm">
+                    <div class="mb-3">
+                    <label class="form-label" for="supervisorUsername">Mobile Number</label>
+                    <div class="field-wrap">
+                        <i class="bi bi-phone"></i>
+                        <input class="form-control" id="supervisorUsername" name="username" type="text"
+                            placeholder="Enter mobile number" autocomplete="username" required>
+                    </div>
+                    <div class="invalid-feedback">Please enter your mobile number.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="supervisorPassword">Password</label>
+                    <div class="field-wrap">
+                        <i class="bi bi-lock"></i>
+                        <input class="form-control" id="supervisorPassword" name="password" type="password"
+                            placeholder="Enter password" autocomplete="current-password" required>
+                        <button class="password-toggle" type="button" id="toggleSupervisorPassword" aria-label="Show password"><i
+                                class="bi bi-eye-slash"></i></button>
+                    </div>
+                    <div class="invalid-feedback">Please enter your password.</div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-option"><input type="checkbox" checked> <span>Remember Me</span></label>
+                    <button type="button" class="text-button" data-bs-toggle="modal"
+                        data-bs-target="#forgotModal">Forgot Password?</button>
+                </div>
+                <button class="btn sign-in-btn w-100" type="submit">Sign In as <span id="buttonRoleSupervisor">Supervisor</span> <i
+                        class="bi bi-box-arrow-in-right ms-1"></i></button>
+                <div class="form-message" id="loginMessageSupervisor" role="status"></div>
+                </form>
+            </section>
+        </div>
+
+        <!-- GP PRADHAN TAB -->
+        <div class="tab-pane fade" id="pradhan-login" role="tabpanel"
+            aria-labelledby="pradhan-tab">
+
+            <header class="login-hero">
+                <div class="brand-kicker">CONSTITUENCY CONNECT</div>
+                <div class="constituency-name">Sadar Assembly Constituency</div>
+                <h1>GP Pradhan Sign In</h1>
+                <p>Sign in to manage local development activities &amp; grievances.</p>
+            </header>
+
+            <section class="login-card">
+                <div class="role-tabs nav nav-pills" role="tablist">
+                    <button class="role-tab nav-link" data-role-tab="#mla-login" type="button"
+                        role="tab" aria-selected="false">
+                        MLA
+                    </button>
+                    <button class="role-tab nav-link" data-role-tab="#supervisor-login" type="button"
+                        role="tab" aria-selected="false">
+                        Supervisor
+                    </button>
+                    <button class="role-tab nav-link active" data-role-tab="#pradhan-login" type="button"
+                        role="tab" aria-selected="true">
+                        GP Pradhan
+                    </button>
+                </div>
+
+                <!-- GP Pradhan Login Form -->
+                <form id="pradhanForm">
+                    <div class="mb-3">
+                    <label class="form-label" for="pradhanUsername">Pradhan ID / Mobile Number</label>
+                    <div class="field-wrap">
+                        <i class="bbi bi-clipboard-minus"></i>
+                        <input class="form-control" id="pradhanUsername" name="username" type="text"
+                            placeholder="Enter mobile number or username" autocomplete="username" required>
+                    </div>
+                    <div class="invalid-feedback">Please enter your pradhan ID or mobile number.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="pradhanPassword">Password</label>
+                    <div class="field-wrap">
+                        <i class="bi bi-lock"></i>
+                        <input class="form-control" id="pradhanPassword" name="password" type="password"
+                            placeholder="Enter password" autocomplete="current-password" required>
+                        <button class="password-toggle" type="button" id="togglePradhanPassword" aria-label="Show password"><i
+                                class="bi bi-eye-slash"></i></button>
+                    </div>
+                    <div class="invalid-feedback">Please enter your password.</div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-option"><input type="checkbox" checked> <span>Remember Me</span></label>
+                    <button type="button" class="text-button" data-bs-toggle="modal"
+                        data-bs-target="#forgotModal">Forgot Password?</button>
+                </div>
+                <button class="btn sign-in-btn w-100" type="submit">Sign In as <span id="buttonRolePradhan">GP Pradhan</span> <i
+                        class="bi bi-box-arrow-in-right ms-1"></i></button>
+                <div class="form-message" id="loginMessagePradhan" role="status"></div>
+                </form>
+            </section>
+        </div>
+
+    </div>
+</main>
+
+    <div class="modal fade" id="forgotModal" tabindex="-1" aria-labelledby="forgotTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content forgot-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="forgotTitle">Reset your password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <p class="text-muted small">Enter your registered mobile number. Your administrator can help you
+                        reset access.</p>
+                    <label class="form-label" for="resetMobile">Mobile Number</label>
+                    <input class="form-control" id="resetMobile" type="tel" placeholder="Enter mobile number">
+                    <button class="btn sign-in-btn w-100 mt-3" id="resetRequest" type="button">Submit Request</button>
+                    <div class="form-message" id="resetMessage" role="status"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
