@@ -651,8 +651,8 @@ input {
 }
 
 .nav-item.active i {
-    color: var(--orange);
-    background: #ffdfd5;
+    color: #ffdfd5;
+    background: var(--orange);
     width: 50px;
     height: 50px;
     border-radius: 50%;
@@ -2402,7 +2402,7 @@ input {
     background: #fff;
 }
 
-.desktop-nav .container {
+.desktop-nav .container-fluid {
     display: flex;
     align-items: center;
     min-height: 62px;
@@ -2826,7 +2826,7 @@ input {
         display: none;
     }
 
-    .desktop-nav .container {
+    .desktop-nav .container-fluid {
         min-height: 66px;
         gap: 26px;
     }
@@ -2988,7 +2988,7 @@ input {
 }
 
 @media (min-width: 992px) and (max-width: 1199.98px) {
-    .desktop-nav .container {
+    .desktop-nav .container-fluid {
         gap: 12px;
     }
 

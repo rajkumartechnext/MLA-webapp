@@ -1,4 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
+    if (window.Fancybox) {
+        window.Fancybox.bind(".media-grid [data-fancybox]", {});
+    }
+
     document.querySelectorAll("a.back-link").forEach((link) => {
         link.addEventListener("click", (event) => {
             event.preventDefault();
@@ -308,7 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
             Resolved: "status-resolved",
             Rejected: "status-rejected"
         };
-        if (phoneLink) phoneLink.href = `tel:${problem.phone}`;
+        if (phoneLink) phoneLink.href = "tel:1234567890";
         if (phoneDisplay) phoneDisplay.textContent = formatIndianMobileNumber(problem.phone).replace("+91 ", "");
         if (statusBadge) {
             statusBadge.classList.remove(...Object.values(statusClasses));
@@ -357,9 +361,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (phoneLink) {
             phoneLink.textContent = formatIndianMobileNumber(supervisor.phone);
-            phoneLink.href = `tel:${supervisor.phone}`;
+            phoneLink.href = "tel:1234567890";
         }
-        if (callLink) callLink.href = `tel:${supervisor.phone}`;
+        if (callLink) callLink.href = "tel:1234567890";
         Object.entries(supervisor).forEach(([key, value]) => {
             const stat = document.querySelector(`[data-supervisor-stat="${key}"]`);
             if (stat) stat.textContent = value;
@@ -416,7 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (problemsHeading) problemsHeading.textContent = `Reported Problems (${gp.name})`;
         if (phoneLink) {
-            phoneLink.href = `tel:${gp.phone}`;
+            phoneLink.href = "tel:1234567890";
             phoneLink.textContent = formatIndianMobileNumber(gp.phone);
         }
         if (supervisorLink) supervisorLink.href = `supervisor-details.html?supervisor=${gp.supervisorSlug}`;
