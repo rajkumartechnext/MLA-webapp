@@ -61,17 +61,31 @@ input {
     background: linear-gradient(135deg, #14243B 0%, #1D3B5C 55%, #28658A 100%);
     border-radius: 0 0 38px 38px;
     position: relative;
+    overflow: hidden;
 }
 
-.login-hero:after {
-    content: "";
+
+.login-hero>*,
+.dashboard-hero>*,
+.profile-hero>* {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-molecule-canvas {
     position: absolute;
-    width: 64px;
-    height: 35px;
-    left: 28px;
-    bottom: -1px;
-    background: var(--navy);
-    clip-path: polygon(0 0, 100% 0, 0 100%);
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: .38;
+}
+
+.login-hero>.hero-molecule-canvas,
+.dashboard-hero>.hero-molecule-canvas,
+.profile-hero>.hero-molecule-canvas {
+    z-index: 0;
 }
 
 .brand-kicker {
@@ -283,6 +297,8 @@ input {
     color: #fff;
     background: linear-gradient(135deg, #14243B 0%, #1D3B5C 55%, #28658A 100%);
     border-radius: 0 0 35px 35px;
+    position: relative;
+    overflow: hidden;
 }
 
 .dashboard-topline {
@@ -639,7 +655,7 @@ input {
     gap: 4px;
     border: 0;
     background: transparent;
-    color: #7e8792;
+    color: #323b47;
     text-decoration: none;
     font-size: 0.5625rem;
     font-weight: 600;
@@ -1526,7 +1542,7 @@ input {
 }
 
 .assignment-row strong {
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .assignment-row small {
@@ -2479,6 +2495,8 @@ input {
     border-radius: 0 0 21px 21px;
     background: linear-gradient(135deg, #14243B 0%, #1D3B5C 55%, #28658A 100%);
     color: #fff;
+    position: relative;
+    overflow: hidden;
 }
 
 .profile-toolbar {
@@ -2540,6 +2558,7 @@ input {
 .profile-content {
     width: 100%;
     padding: 0 14px 22px;
+    position: relative;
 }
 
 .profile-constituency {
