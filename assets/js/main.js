@@ -1,4 +1,20 @@
 document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("a.back-link").forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            if (typeof window.history.back === "function" && window.history.length > 1) {
+                try {
+                    window.history.back();
+                } catch (_error) {
+                    window.location.assign(link.href);
+                }
+            } else {
+                window.location.assign(link.href);
+            }
+        });
+    });
+
     if (window.location.hash === "#support") {
         const supportModal = document.getElementById("support");
         if (supportModal && window.bootstrap) {
